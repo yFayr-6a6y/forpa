@@ -1,0 +1,40 @@
+{
+  "proposals": [
+    {
+      "token": "0b723e8a-8c5c-44bc-9a90-16caea317323",
+      "clientName": "jnkn",
+      "documentName": "lkm",
+      "googleSlideUrl": "https://docs.google.com/spreadsheets/d/1YoktfPapX_iWONML6o3m98vlwsY2l6f2_2-qr2IxQ-k/embed?pli=1&gid=356625090#gid=356625090&start=false&loop=false&delayms=3000",
+      "createdAt": "2026-12-21T08:28:27.749Z",
+      "sessions": [
+        {
+          "id": "36b7e419-7d51-4129-9640-efff5f3e15b6",
+          "openedAt": "2026-12-21T08:29:13.165Z",
+          "lastPingAt": "2026-12-21T08:29:20.732Z",
+          "totalDurationSeconds": 7
+        },
+        {
+          "id": "b9d8e7d8-5c9d-4581-a77d-374805b6a7f3",
+          "openedAt": "2026-12-21T09:24:32.028Z",
+          "lastPingAt": "2026-12-21T09:24:34.192Z",
+          "totalDurationSeconds": 1
+        }
+      ]
+    },
+    {
+      "token": "61b483f3-85be-4d86-9943-3c1c53daa5f3",
+      "clientName": "оло",
+      "documentName": "презент",
+      "googleSlideUrl": "https://docs.google.com/presentation/d/e/2PACX-1vQowf8ZCaxkoIjdIpR-ORGNz-i8etzW6xVtQ9HitZzhdLc_-axY-cE1oupU5ptdlWR0PSZ4dHr0pwF7/embed?start=false&loop=false&delayms=3000",
+      "createdAt": "2026-12-21T09:32:29.800Z",
+      "sessions": [
+        {
+          "id": "6efb0531-280a-4e44-a206-7bb7acb3a31f",
+          "openedAt": "2026-12-21T09:32:39.725Z",
+          "lastPingAt": "2026-12-21T09:32:48.725Z",
+          "totalDurationSeconds": 7
+        }
+      ]
+    }
+  ]
+}

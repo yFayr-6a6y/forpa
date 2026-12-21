@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBRAND | Трекинг документов</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: "GRTSK Giga"; src: url("/fonts/Grtsk-Giga-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: "GRTSK Tera"; src: url("/fonts/Grtsk-Tera-Regular.ttf") format("truetype"); font-weight: 400; }
+    :root { --bg-main:#0A0A0A; --surface:#1A1D24; --accent:#7D0A09; --accent-light:#A81312; --platinum:#E5E4E2; --border:#43464B; --muted:#8E929A; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg-main); color:var(--platinum); font-family:"GRTSK Tera",sans-serif; min-height:100vh; padding:48px 24px; }
+    .container { max-width:1040px; margin:auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; }
+    .brand-title { font-family:"GRTSK Giga",sans-serif; font-size:26px; text-transform:uppercase; }
+    .brand-title span { color:var(--accent-light); }
+    button { font:inherit; }
+    .btn-instruction { background:#14171E; border:1px solid var(--border); color:var(--platinum); padding:10px 18px; border-radius:8px; cursor:pointer; }
+    .card { background:var(--surface); border:1px solid rgba(67,70,75,.6); border-radius:14px; padding:32px; margin-bottom:32px; box-shadow:0 16px 36px rgba(0,0,0,.45); }
+    .card-header-title { font-family:"GRTSK Giga",sans-serif; font-size:18px; margin-bottom:24px; text-transform:uppercase; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { margin-bottom:16px; }
+    label { display:block; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    input { width:100%; background:#0E1015; border:1px solid var(--border); border-radius:8px; padding:14px 16px; color:var(--platinum); font-size:14px; outline:none; }
+    input:focus { border-color:var(--accent-light); box-shadow:0 0 0 2px rgba(125,10,9,.35); }
+    .btn-submit { width:100%; padding:16px; background:var(--accent); color:white; border:0; border-radius:8px; font-family:"GRTSK Giga",sans-serif; font-weight:700; text-transform:uppercase; cursor:pointer; }
+    .generated-box { display:none; margin-top:24px; padding:24px; background:#11141A; border:1px solid var(--border); border-left:4px solid var(--accent-light); border-radius:10px; }
+    .generated-box-title { font-family:"GRTSK Giga",sans-serif; font-size:13px; margin-bottom:12px; }
+    .link-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-copy { padding:0 24px; background:#2E323B; border:1px solid var(--border); border-radius:8px; color:white; font-weight:700; cursor:pointer; }
+    .actions-row { display:flex; gap:12px; }
+    .btn-action-stat { text-decoration:none; background:transparent; border:1px solid var(--accent-light); color:white; padding:12px 20px; border-radius:8px; font-size:12px; text-align:center; flex:1; }
+    .btn-action-reset { background:transparent; border:1px solid var(--border); color:var(--muted); padding:12px 18px; border-radius:8px; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; padding:14px 16px; font-size:11px; color:var(--muted); text-transform:uppercase; border-bottom:1px solid var(--border); }
+    td { padding:16px; border-bottom:1px solid rgba(67,70,75,.35); font-size:13px; }
+    .client-col { font-weight:700; color:white; }
+    .doc-tag { display:inline-block; background:#252830; border:1px solid #3B404B; padding:3px 8px; border-radius:6px; }
+    .date-col { color:var(--muted); }
+    .link-col a { color:var(--platinum); }
+    .btn-stats-badge-wrapper { position:relative; display:inline-block; }
+    .btn-table-stat { text-decoration:none; display:inline-flex; padding:8px 16px; border-radius:8px; background:#252830; border:1px solid var(--border); color:var(--platinum); font-size:11px; }
+    .badge-count { position:absolute; top:-6px; right:-6px; background:#E60000; color:white; border-radius:12px; padding:1px 6px; font-size:10px; border:2px solid var(--surface); }
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); display:none; justify-content:center; align-items:center; z-index:999; padding:20px; }
+    .modal-box { background:#14171E; border:1px solid var(--border); border-radius:16px; max-width:640px; width:100%; padding:32px; position:relative; }
+    .modal-box h3 { margin-bottom:20px; text-transform:uppercase; }
+    .step-block { margin-bottom:16px; padding:14px; background:#1C202A; border-left:3px solid var(--accent-light); border-radius:0 8px 8px 0; }
+    .step-block b { display:block; margin-bottom:4px; } .step-block p { color:var(--muted); line-height:1.5; font-size:12px; }
+    .btn-modal-close { position:absolute; top:20px; right:24px; background:none; border:0; color:var(--muted); font-size:24px; cursor:pointer; }
+    @media(max-width:680px) { .form-grid { grid-template-columns:1fr; } table { display:block; overflow-x:auto; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><div class="brand-title">NBRAND <span>Tracker</span></div><button class="btn-instruction" onclick="toggleModal(true)">Инструкция по ссылкам</button></div>
+  <div class="card">
+    <div class="card-header-title">Создать ссылку</div>
+    <form id="createForm">
+      <div class="form-grid"><div class="form-group"><label>Компания / Клиент</label><input id="clientName" required></div><div class="form-group"><label>Наименование документа</label><input id="documentName" required></div></div>
+      <div class="form-group"><label>Ссылка на документ (Google, Figma, Видео)</label><input id="googleSlideUrl" required></div>
+      <button type="submit" class="btn-submit">Создать ссылку</button>
+    </form>
+    <div id="generatedBox" class="generated-box"><div class="generated-box-title">Ссылка сформирована и готова к отправке клиенту</div><div class="link-row"><input id="resultLink" readonly><button class="btn-copy" id="copyBtn" onclick="copyLink()">Скопировать</button></div><div class="actions-row"><a id="statsRedirectBtn" class="btn-action-stat">Перейти в статистику документа →</a><button class="btn-action-reset" onclick="location.reload()">Создать ещё</button></div></div>
+  </div>
+  <div class="card"><div class="card-header-title">Созданные ссылки</div><div id="proposals"></div></div>
+</div>
+<div id="instructionModal" class="modal-overlay" onclick="if(event.target.id==='instructionModal') toggleModal(false)">
+  <div class="modal-box"><button class="btn-modal-close" onclick="toggleModal(false)">×</button><h3>Как вставить документ (для менеджеров)</h3>
+    <div class="step-block"><b>1. Google Документы, Презентации или Таблицы</b><p>В документе выберите «Файл → Поделиться → Опубликовать в интернете», откройте вкладку Embed и скопируйте адрес из src="...".</p></div>
+    <div class="step-block"><b>2. Figma</b><p>В Figma выберите Share и Copy embed code, затем вставьте адрес из src="...".</p></div>
+    <div class="step-block"><b>3. Видеопрезентация</b><p>Под видео нажмите «Поделиться → Встроить» и скопируйте адрес плеера.</p></div>
+  </div>
+</div>
+<script>
+  const form = document.getElementById("createForm");
+  async function loadProposals() {
+    const data = await fetch("/api/proposals").then(r => r.json());
+    const box = document.getElementById("proposals");
+    if (!data.length) { box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:24px">Пока нет созданных ссылок. Заполните форму выше.</div>'; return; }
+    box.innerHTML = `<table><thead><tr><th>Клиент</th><th>Документ</th><th>Дата создания</th><th>Ссылка</th><th style="text-align:right">Метрики</th></tr></thead><tbody>${data.map(p => `<tr><td class="client-col">${escapeHtml(p.clientName)}</td><td><span class="doc-tag">${escapeHtml(p.documentName)}</span></td><td class="date-col">${escapeHtml(p.createdAt)}</td><td class="link-col"><a href="/kp/${p.token}" target="_blank">/kp/${p.token}</a></td><td style="text-align:right"><div class="btn-stats-badge-wrapper"><a class="btn-table-stat" href="/kp/${p.token}/stats">Статистика</a>${p.totalOpenCount ? `<span class="badge-count">${p.totalOpenCount}</span>` : ""}</div></td></tr>`).join("")}</tbody></table>`;
+  }
+  function escapeHtml(value) { const el=document.createElement("span"); el.textContent=value; return el.innerHTML; }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const params = new URLSearchParams({ clientName:document.getElementById("clientName").value, documentName:document.getElementById("documentName").value, googleSlideUrl:document.getElementById("googleSlideUrl").value });
+    const res = await fetch("/api/proposals?" + params, { method:"POST" });
+    if (!res.ok) return;
+    const data = await res.json();
+    document.getElementById("resultLink").value = location.origin + "/kp/" + data.token;
+    document.getElementById("statsRedirectBtn").href = location.origin + "/kp/" + data.token + "/stats";
+    document.getElementById("generatedBox").style.display="block";
+    loadProposals();
+  });
+  function copyLink(){ const input=document.getElementById("resultLink"); input.select(); navigator.clipboard.writeText(input.value); const btn=document.getElementById("copyBtn"); btn.textContent="Скопировано!"; setTimeout(()=>btn.textContent="Скопировать",2000); }
+  function toggleModal(show){ document.getElementById("instructionModal").style.display=show?"flex":"none"; }
+  loadProposals();
+</script>
+</body>
+</html>
